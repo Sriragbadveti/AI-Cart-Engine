@@ -1,0 +1,343 @@
+{
+  "info": {
+    "name": "Super-Nova Microservices",
+    "_postman_id": "8a2f7e96-1f6b-44ce-9f2a-25e03f48ce90",
+    "description": "Auth, Product, Cart, and Order service endpoints for local development.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"john123\",\n  \"email\": \"john@example.com\",\n  \"password\": \"secret123\",\n  \"fullname\": {\n    \"firstname\": \"John\",\n    \"lastname\": \"Doe\"\n  },\n  \"role\": \"user\",\n  \"addresses\": []\n}"
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/register",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Login success\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/login",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{authBaseUrl}}/user/me",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "user",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"street\": \"123 Main St\",\n  \"city\": \"Bengaluru\",\n  \"state\": \"KA\",\n  \"zip\": \"560001\",\n  \"country\": \"India\"\n}"
+            },
+            "url": {
+              "raw": "{{authBaseUrl}}/user/addresses",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "user",
+                "addresses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{authBaseUrl}}/logout",
+              "host": [
+                "{{authBaseUrl}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "item": [
+        {
+          "name": "Get Products",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{productBaseUrl}}/",
+              "host": [
+                "{{productBaseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{productBaseUrl}}/{{productId}}",
+              "host": [
+                "{{productBaseUrl}}"
+              ],
+              "path": [
+                "{{productId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Product (Seller)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Sample Product",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Sample description",
+                  "type": "text"
+                },
+                {
+                  "key": "priceAmount",
+                  "value": "999",
+                  "type": "text"
+                },
+                {
+                  "key": "priceCurrency",
+                  "value": "INR",
+                  "type": "text"
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{productBaseUrl}}/",
+              "host": [
+                "{{productBaseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "Set Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 2\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{cartBaseUrl}}/",
+              "host": [
+                "{{cartBaseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Cart",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{cartBaseUrl}}/",
+              "host": [
+                "{{cartBaseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        },
+        {
+          "name": "Patch Cart Item Quantity",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "{{cartBaseUrl}}/{{productId}}",
+              "host": [
+                "{{cartBaseUrl}}"
+              ],
+              "path": [
+                "{{productId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Cart",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{cartBaseUrl}}/",
+              "host": [
+                "{{cartBaseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "item": [
+        {
+          "name": "Order Health Route",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{orderBaseUrl}}/",
+              "host": [
+                "{{orderBaseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "authBaseUrl",
+      "value": "http://localhost:4001/api/auth"
+    },
+    {
+      "key": "productBaseUrl",
+      "value": "http://localhost:4002/api/product"
+    },
+    {
+      "key": "cartBaseUrl",
+      "value": "http://localhost:4003/api/cart"
+    },
+    {
+      "key": "orderBaseUrl",
+      "value": "http://localhost:4004/api/order"
+    },
+    {
+      "key": "productId",
+      "value": "66123456789abcdef012345"
+    }
+  ]
+}
